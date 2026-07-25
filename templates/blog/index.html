@@ -1,0 +1,85 @@
+{% comment %} 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Blog</title>
+</head>
+<body>
+
+<h1>My Blog</h1>
+
+{% for post in posts %}
+    <hr>
+    <h2>{{ post.title }}</h2>
+    <p>{{ post.content }}</p>
+    <p><strong>Slug:</strong> {{ post.slug }}</p>
+    <p><strong>Date:</strong> {{ post.created_at }}</p>
+{% empty %}
+    <h2>No Posts Found</h2>
+{% endfor %}
+
+</body>
+</html> {% endcomment %}
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Blog</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body style="background:#f5f7fa;">
+
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">🚀 My Blog</a>
+    </div>
+</nav>
+
+<div class="container mt-5">
+
+    <h1 class="text-center mb-5">Latest Posts</h1>
+
+    <div class="row">
+
+        {% for post in posts %}
+
+        <div class="col-md-6 mb-4">
+
+            <div class="card shadow">
+
+                <div class="card-body">
+
+                    <h3>{{ post.title }}</h3>
+
+                    <p class="text-muted">
+                        {{ post.created_at }}
+                    </p>
+
+                    <p>
+                        {{ post.content|truncatewords:20 }}
+                    </p>
+
+                    <a href="{% url 'post_detail' post.slug %}" class="btn btn-primary">
+                        Read More
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
