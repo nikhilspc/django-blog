@@ -1,7 +1,8 @@
 """
 Django settings for myproject project.
 """
-
+import os
+import cloudinary
 from pathlib import Path
 
 # Build paths
@@ -26,6 +27,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    
+    'cloudinary_storage',
+    'cloudinary',
 
     'rest_framework',
     'corsheaders',
@@ -154,3 +158,14 @@ REST_FRAMEWORK = {
 # Default primary key field type
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Cloudinary Configuration
+
+cloudinary.config(
+    cloud_name=os.getenv("davoiag5e"),
+    api_key=os.getenv("874334479148478"),
+    api_secret=os.getenv("SgizPcq5G7Q5txiKFuSofSwQgyI"),
+    secure=True,
+)
+
+DEFAULT_FILE_STORAGE = "cloudinary_storage.storage.MediaCloudinaryStorage"
