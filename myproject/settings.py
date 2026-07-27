@@ -1,6 +1,3 @@
-"""
-Django settings for myproject project.
-"""
 import os
 import cloudinary
 from pathlib import Path
